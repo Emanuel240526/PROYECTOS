@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portafolio de proyectos personales: Maicena, Nómada, Mundo PC y más.">
+<title>Mis proyectos</title>
+<style>
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #f1f3f5; color: #263f59; font-family: Arial, Helvetica, sans-serif; }
+  button { font: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid #349cda; outline-offset: 2px;
+  }
+
+  /* ---------- Cabecera ---------- */
+  header { text-align: center; padding: 28px 20px 28px; }
+  h1 { font-size: 40px; margin: 0 0 8px; font-weight: 700; color: #07b4e9; }
+  .subtitle { font-size: 21px; color: #7b8995; margin: 0; }
+
+  /* ---------- Cuadrícula ---------- */
+  .container { width: min(1450px, 92%); margin: 8px auto 45px; }
+  .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+
+  /* ---------- Tarjeta ---------- */
+  .card {
+    background: #f9fafb; border-left: 6px solid #30465a; border-radius: 16px;
+    padding: 25px 25px 24px; box-shadow: 0 5px 16px rgba(27, 48, 68, .13);
+    display: flex; flex-direction: column; min-height: 440px;
+  }
+  .card-head { display: flex; align-items: center; gap: 15px; margin-bottom: 24px; }
+  .icon { width: 74px; height: 74px; flex: 0 0 74px; border-radius: 8px; background: #e8f0f7; display: grid; place-items: center; font-size: 39px; }
+  h2 { font-size: 29px; line-height: 1.15; margin: 0; padding-bottom: 10px; border-bottom: 2px solid #3299d8; color: #263f59; overflow-wrap: anywhere; }
+  .tag { display: inline-block; align-self: flex-start; background: #20ad68; color: #fff; border-radius: 22px; padding: 7px 16px; font-size: 14px; margin-bottom: 18px; }
+  .description { font-size: 18px; line-height: 1.7; margin: 0 0 12px; color: #29435e; }
+  .purpose { font-size: 17px; line-height: 1.65; margin: 0 0 16px; color: #29435e; }
+  .recommended { border-top: 1px dashed #c8d0d7; padding-top: 13px; color: #6b7a86; font-size: 16px; line-height: 1.5; font-style: italic; margin: auto 0 18px; }
+  .card-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------- Botones ---------- */
+  .action {
+    display: inline-block; background: #349cda; color: #fff; text-decoration: none;
+    border-radius: 28px; padding: 13px 23px; font-size: 17px; font-weight: bold; border: 0; cursor: pointer;
+  }
+  .action:hover { background: #2387c2; }
+  .action.secondary { background: #e7edf2; color: #30465a; }
+  .action.secondary:hover { background: #d9e2ea; }
+  .remove { background: none; border: 0; color: #8a97a3; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 6px; }
+  .remove:hover { color: #c0392b; }
+
+  .add-card {
+    background: transparent; border: 2px dashed #aab7c2; border-radius: 16px; min-height: 440px;
+    display: grid; place-items: center; color: #718394; font-size: 19px; cursor: pointer;
+  }
+  .add-card:hover { background: #ffffff80; border-color: #349cda; color: #287fb1; }
+
+  /* ---------- Diálogo ---------- */
+  dialog { border: 0; border-radius: 15px; padding: 25px; width: min(480px, 92vw); box-shadow: 0 15px 50px #0003; color: #263f59; }
+  dialog::backdrop { background: #15253688; }
+  .dialog-title { font-size: 26px; border: 0; padding: 0; margin-bottom: 8px; }
+  label { display: block; font-weight: bold; margin: 12px 0 5px; }
+  input, textarea, select { width: 100%; padding: 11px; border: 1px solid #cbd4dc; border-radius: 8px; font: inherit; color: inherit; background: #fff; }
+  textarea { min-height: 80px; resize: vertical; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) {
+    h1 { font-size: 32px; }
+    .subtitle { font-size: 17px; }
+    .projects { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .add-card { min-height: 150px; }
+    .card-head { gap: 12px; }
+    h2 { font-size: 24px; }
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>PROYECTOS</h1>
+  <p class="subtitle">Mis proyectos personales</p>
+</header>
+
+<main class="container">
+  <section class="projects" id="projects" aria-label="Lista de proyectos">
+
+    <!-- MAICENA -->
+    <article class="card">
+      <div class="card-head">
+        <div class="icon" aria-hidden="true">🌻</div>
+        <h2>Maicena</h2>
+      </div>
+      <span class="tag">Asistente virtual</span>
+      <p class="description">Proyecto interactivo desarrollado como asistente virtual, con una experiencia propia de entretenimiento e interacción.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Un proyecto personal enfocado en ofrecer una experiencia interactiva a través de una interfaz digital.</p>
+      <p class="recommended">Proyecto personal</p>
+      <div class="card-actions">
+        <a class="action" href="https://emanuel240526.github.io/Maicena/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+      </div>
+    </article>
+
+    <!-- NÓMADA -->
+    <article class="card">
+      <div class="card-head">
+        <div class="icon" aria-hidden="true">🚀</div>
+        <h2>Nómada</h2>
+      </div>
+      <span class="tag">Videojuego</span>
+      <p class="description">Videojuego de aventura espacial en el que asumes el papel de un piloto de la Fuerza Interestelar y debes superar diferentes desafíos.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Elige tu nave, esquiva meteoritos, destruye enemigos y enfréntate a jefes finales en una misión de cinco niveles.</p>
+      <p class="recommended">Juego interactivo</p>
+      <div class="card-actions">
+        <a class="action" href="https://emanuel240526.github.io/juego/" target="_blank" rel="noopener noreferrer">Jugar ahora</a>
+      </div>
+    </article>
+
+    <!-- MUNDO PC SERVICIO TÉCNICO -->
+    <article class="card">
+      <div class="card-head">
+        <div class="icon" aria-hidden="true">🛠️</div>
+        <h2>Mundo PC Servicio Técnico</h2>
+      </div>
+      <span class="tag">Soporte técnico</span>
+      <p class="description">Sistema de diagnóstico informático diseñado para ayudar a identificar problemas comunes en computadoras y orientar al usuario en su solución.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Permite buscar síntomas, realizar diagnósticos guiados y consultar procedimientos para solucionar diferentes fallas informáticas.</p>
+      <p class="recommended">Herramienta de soporte técnico</p>
+      <div class="card-actions">
+        <a class="action" href="https://emanuel240526.github.io/mundo-pc-soporte/" target="_blank" rel="noopener noreferrer">Ver proyecto</a>
+      </div>
+    </article>
+
+    <!-- MUNDO PC -->
+    <article class="card">
+      <div class="card-head">
+        <div class="icon" aria-hidden="true">💻</div>
+        <h2>Mundo PC</h2>
+      </div>
+      <span class="tag">Informativo y educativo</span>
+      <p class="description">Plataforma educativa dedicada al mundo de la informática y al conocimiento de las computadoras y sus componentes.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Ofrece información sobre componentes de PC, guía de armado, problemas frecuentes, consejos y recursos audiovisuales.</p>
+      <p class="recommended">Sitio web educativo</p>
+      <div class="card-actions">
+        <a class="action" href="https://emanuel240526.github.io/mundo-pc/" target="_blank" rel="noopener noreferrer">Explorar sitio</a>
+      </div>
+    </article>
+
+<script>
+'use strict';
+
+const STORAGE_KEY = 'proyectos_extra_v1';
+const $ = id => document.getElementById(id);
+const dialog = $('projectDialog'), form = $('projectForm'), grid = $('projects'), addBtn = $('addProject');
+
+/* ---------- Almacenamiento (los proyectos agregados se conservan al recargar) ---------- */
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(d) ? d : [];
+  } catch { return []; }
+}
+function save(list) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+let extras = load();
+
+/* ---------- Utilidades ---------- */
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+// Solo se aceptan enlaces http(s); evita esquemas como javascript:
+function safeUrl(u) {
+  try {
+    const url = new URL(u);
+    return /^https?:$/.test(url.protocol) ? url.href : null;
+  } catch { return null; }
+}
+
+/* ---------- Construcción de tarjetas ---------- */
+function buildCard(p) {
+  const card = el('article', 'card');
+
+  const head = el('div', 'card-head');
+  const icon = el('div', 'icon', p.emoji); icon.setAttribute('aria-hidden', 'true');
+  head.append(icon, el('h2', '', p.name));
+
+  const actions = el('div', 'card-actions');
+  const link = el('a', 'action', 'Ver proyecto');
+  const url = p.link && safeUrl(p.link);
+  if (url) {
+    link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  } else {
+    link.href = '#';
+    link.addEventListener('click', e => { e.preventDefault(); alert('Este proyecto aún no tiene enlace.'); });
+  }
+  const remove = el('button', 'remove', 'Eliminar');
+  remove.type = 'button';
+  remove.addEventListener('click', () => {
+    if (!confirm(`¿Eliminar "${p.name}"?`)) return;
+    extras = extras.filter(x => x.id !== p.id);
+    save(extras);
+    card.remove();
+  });
+  actions.append(link, remove);
+
+  card.append(
+    head,
+    el('span', 'tag', p.category),
+    el('p', 'description', p.description || 'Descripción pendiente.'),
+    el('p', 'purpose', 'Proyecto personal.'),
+    el('p', 'recommended', 'Proyecto agregado'),
+    actions
+  );
+  return card;
+}
+function addToGrid(p) { grid.insertBefore(buildCard(p), addBtn); }
+
+extras.forEach(addToGrid);
+
+/* ---------- Eventos ---------- */
+addBtn.addEventListener('click', () => dialog.showModal());
+$('cancel').addEventListener('click', () => { form.reset(); dialog.close(); });
+dialog.addEventListener('close', () => { form.reset(); $('emoji').value = '🚀'; });
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const link = $('link').value.trim();
+  if (link && !safeUrl(link)) { alert('El enlace debe empezar con http:// o https://'); return; }
+
+  const p = {
+    id: Date.now(),
+    name: $('name').value.trim(),
+    category: $('category').value,
+    emoji: $('emoji').value.trim() || '✨',
+    description: $('description').value.trim(),
+    link
+  };
+  if (!p.name) return;
+  extras.push(p);
+  save(extras);
+  addToGrid(p);
+  dialog.close();
+});
+</script>
+</body>
+</html>
