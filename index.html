@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis proyectos</title>
+<meta name="description" content="Portafolio de proyectos personales: Maicena, Nómada, Mundo PC Servicio Técnico, Mundo PC y más.">
+<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Mis proyectos">
+<meta property="og:description" content="Asistente virtual, videojuego, soporte técnico y sitio educativo: mis proyectos personales.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#projects">Saltar a los proyectos</a>
+
+<header class="site-header">
+  <h1>Proyectos</h1>
+  <p class="subtitle">Mis proyectos personales</p>
+</header>
+
+<main class="container">
+  <noscript><p class="notice">Activa JavaScript para usar el buscador y agregar proyectos.</p></noscript>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto" autocomplete="off">
+    <select id="filter" aria-label="Filtrar por categoría">
+      <option value="">Todas las categorías</option>
+    </select>
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+  </div>
+
+  <section class="projects" id="projects" aria-label="Lista de proyectos">
+    <article class="card" data-cat="Asistente virtual">
+      <div class="card-head"><div class="icon" aria-hidden="true">🌻</div><h2>Maicena</h2></div>
+      <span class="tag">Asistente virtual</span>
+      <p class="description">Proyecto interactivo desarrollado como asistente virtual, con una experiencia propia de entretenimiento e interacción.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Un proyecto personal enfocado en ofrecer una experiencia interactiva a través de una interfaz digital.</p>
+      <p class="recommended">Proyecto personal</p>
+      <div class="card-actions"><a class="action" href="https://emanuel240526.github.io/Maicena/" target="_blank" rel="noopener noreferrer" aria-label="Ver proyecto Maicena (se abre en una pestaña nueva)">Ver proyecto</a></div>
+    </article>
+
+    <article class="card" data-cat="Videojuego">
+      <div class="card-head"><div class="icon" aria-hidden="true">🚀</div><h2>Nómada</h2></div>
+      <span class="tag">Videojuego</span>
+      <p class="description">Videojuego de aventura espacial en el que asumes el papel de un piloto de la Fuerza Interestelar y debes superar diferentes desafíos.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Elige tu nave, esquiva meteoritos, destruye enemigos y enfréntate a jefes finales en una misión de cinco niveles.</p>
+      <p class="recommended">Juego interactivo</p>
+      <div class="card-actions"><a class="action" href="https://emanuel240526.github.io/juego/" target="_blank" rel="noopener noreferrer" aria-label="Jugar Nómada (se abre en una pestaña nueva)">Jugar ahora</a></div>
+    </article>
+
+    <article class="card" data-cat="Soporte técnico">
+      <div class="card-head"><div class="icon" aria-hidden="true">🛠️</div><h2>Mundo PC Servicio Técnico</h2></div>
+      <span class="tag">Soporte técnico</span>
+      <p class="description">Sistema de diagnóstico informático diseñado para ayudar a identificar problemas comunes en computadoras y orientar al usuario en su solución.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Permite buscar síntomas, realizar diagnósticos guiados y consultar procedimientos para solucionar diferentes fallas informáticas.</p>
+      <p class="recommended">Herramienta de soporte técnico</p>
+      <div class="card-actions"><a class="action" href="https://emanuel240526.github.io/mundo-pc-soporte/" target="_blank" rel="noopener noreferrer" aria-label="Ver proyecto Mundo PC Servicio Técnico (se abre en una pestaña nueva)">Ver proyecto</a></div>
+    </article>
+
+    <article class="card" data-cat="Informativo y educativo">
+      <div class="card-head"><div class="icon" aria-hidden="true">💻</div><h2>Mundo PC</h2></div>
+      <span class="tag">Informativo y educativo</span>
+      <p class="description">Plataforma educativa dedicada al mundo de la informática y al conocimiento de las computadoras y sus componentes.</p>
+      <p class="purpose"><strong>¿De qué trata?</strong> Ofrece información sobre componentes de PC, guía de armado, problemas frecuentes, consejos y recursos audiovisuales.</p>
+      <p class="recommended">Sitio web educativo</p>
+      <div class="card-actions"><a class="action" href="https://emanuel240526.github.io/mundo-pc/" target="_blank" rel="noopener noreferrer" aria-label="Explorar el sitio Mundo PC (se abre en una pestaña nueva)">Explorar sitio</a></div>
+    </article>
+
+    <p class="empty" id="empty" hidden>Ningún proyecto coincide con tu búsqueda. Prueba con otra palabra o cambia la categoría.</p>
+    <button type="button" class="add-card" id="addProject">＋ Agregar proyecto</button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Los proyectos que agregues se guardan solo en este navegador.</p>
+</footer>
+
+<dialog id="projectDialog" aria-labelledby="dlgTitle">
+  <form id="projectForm" novalidate>
+    <h2 class="dialog-title" id="dlgTitle">Nuevo proyecto</h2>
+
+    <label for="name">Nombre</label>
+    <input id="name" type="text" required maxlength="60" autocomplete="off">
+
+    <label for="category">Categoría</label>
+    <select id="category">
+      <option>Asistente virtual</option>
+      <option>Videojuego</option>
+      <option>Soporte técnico</option>
+      <option>Informativo y educativo</option>
+      <option>Sitio web</option>
+      <option>Aplicación</option>
+      <option>Otro</option>
+    </select>
+
+    <label for="emoji">Emoji</label>
+    <input id="emoji" type="text" value="🚀" maxlength="8" autocomplete="off">
+
+    <label for="description">Descripción</label>
+    <textarea id="description" rows="4" maxlength="300" placeholder="Cuenta brevemente de qué trata"></textarea>
+
+    <label for="link">Enlace (https://…)</label>
+    <input id="link" type="url" placeholder="https://" autocomplete="off">
+
+    <p class="form-error" id="formError" role="alert" hidden></p>
+
+    <div class="form-actions">
+      <button type="button" class="action secondary" id="cancel">Cancelar</button>
+      <button type="submit" class="action">Guardar proyecto</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
